@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASCADE Target DD Performance Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #2d3748; padding: 32px 24px; }
+  .report-header { background: linear-gradient(135deg, #1a3c5e 0%, #2563a8 100%); color: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(37,99,168,0.18); }
+  .report-header h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 10px; }
+  .report-header .meta-grid { display: flex; flex-wrap: wrap; gap: 18px 36px; font-size: 0.93rem; opacity: 0.92; }
+  .meta-item span { font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; margin-left: 6px; }
+  .badge-green { background: #22c55e; color: #fff; }
+  .badge-red   { background: #ef4444; color: #fff; }
+  .section { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+  .section-title { font-size: 1.05rem; font-weight: 700; padding: 16px 20px 12px; border-bottom: 2px solid #e8edf5; color: #1a3c5e; background: #f8fafd; }
+  .tab-cards { display: flex; flex-wrap: wrap; gap: 16px; padding: 20px; }
+  .tab-card { background: #f8fafd; border: 1px solid #dde3ef; border-radius: 8px; padding: 16px 20px; min-width: 180px; flex: 1; }
+  .tab-card-title { font-weight: 700; font-size: 0.95rem; color: #1a3c5e; margin-bottom: 10px; }
+  .tab-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  .stat-label { font-size: 0.78rem; color: #6b7280; display: block; }
+  .stat-val { font-size: 1.05rem; font-weight: 700; color: #2563a8; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead tr { background: #f0f4fb; }
+  th { padding: 10px 12px; text-align: left; font-weight: 600; color: #374151; border-bottom: 2px solid #dde3ef; white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eef0f5; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.success td { background: #fff; }
+  tr.error td { background: #fff8f8; color: #b91c1c; }
+  td.count-cell { font-weight: 700; color: #2563a8; }
+  .run-num { font-weight: 600; }
+  .uid-cell { font-family: 'Courier New', monospace; font-size: 0.85rem; color: #2563a8; }
+  tr:nth-child(even):not(.error) td { background: #f9fbff; }
+  .reliability-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-size: 0.93rem; background: #f8fafd; border-top: 2px solid #e8edf5; }
+  .rel-label { font-weight: 600; color: #374151; }
+  .progress-track { flex: 1; height: 10px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 99px; }
+  .error-pct { color: #ef4444; font-weight: 600; }
+  .footer { text-align: center; color: #9ca3af; font-size: 0.82rem; margin-top: 16px; }
+
+</style>
+</head>
+<body>
+
+<div class="report-header">
+  <h1>🎯 CASCADE Target Due Diligence — Performance Report</h1>
+  <div class="meta-grid">
+    <div class="meta-item">🌐 Target: <span>https://caitdev.centella.ai</span></div>
+    <div class="meta-item">🧬 UniProt pool: <span>1 IDs</span></div>
+    <div class="meta-item">📅 Generated: <span>2026-05-29T16:20:44</span></div>
+    <div class="meta-item">
+      Runs: <span>1/1 succeeded</span>
+      <span class="badge badge-green">1 ✅</span>
+      
+    </div>
+  </div>
+</div>
+
+
+<div class="section">
+  <div class="section-title">⚡ Tab Load Time Summary</div>
+  <div class="tab-cards">
+            <div class="tab-card">
+                <div class="tab-card-title">🔬 PDB IDs</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">0.659s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">0.659s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">0.659s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div>
+            <div class="tab-card">
+                <div class="tab-card-title">🧪 Chem Space / PDB Results</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">0.892s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">0.892s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">0.892s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div>
+            <div class="tab-card">
+                <div class="tab-card-title">📊 Chem Space / Plots</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">0.224s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">0.224s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">0.224s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div>
+            <div class="tab-card">
+                <div class="tab-card-title">📈 Top Activities</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">1.041s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">1.041s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">1.041s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div>
+            <div class="tab-card">
+                <div class="tab-card-title">🏗 Scaffolds</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">1.091s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">1.091s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">1.091s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div>
+            <div class="tab-card">
+                <div class="tab-card-title">💊 Clinical Candidates</div>
+                <div class="tab-card-stats">
+                    <div><span class="stat-label">Min</span><span class="stat-val">0.969s</span></div>
+                    <div><span class="stat-label">Max</span><span class="stat-val">0.969s</span></div>
+                    <div><span class="stat-label">Avg</span><span class="stat-val">0.969s</span></div>
+                    <div><span class="stat-label">σ</span><span class="stat-val">0.0s</span></div>
+                </div>
+            </div></div>
+</div>
+
+
+<div class="section">
+  <div class="section-title">📋 Full Metrics Summary</div>
+  <table>
+    <thead><tr><th>Metric</th><th>Min (s)</th><th>Max (s)</th><th>Avg (s)</th><th>Std Dev</th></tr></thead>
+    <tbody>
+            <tr>
+                <td>Login Page Load</td>
+                <td>3.985</td>
+                <td>3.985</td>
+                <td>3.985</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>App Render</td>
+                <td>0.163</td>
+                <td>0.163</td>
+                <td>0.163</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Search → Tabs</td>
+                <td>0.069</td>
+                <td>0.069</td>
+                <td>0.069</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>PDB IDs Load</td>
+                <td>0.659</td>
+                <td>0.659</td>
+                <td>0.659</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Chem Space / PDB</td>
+                <td>0.892</td>
+                <td>0.892</td>
+                <td>0.892</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Chem Space / Plots</td>
+                <td>0.224</td>
+                <td>0.224</td>
+                <td>0.224</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Top Activities</td>
+                <td>1.041</td>
+                <td>1.041</td>
+                <td>1.041</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Scaffolds</td>
+                <td>1.091</td>
+                <td>1.091</td>
+                <td>1.091</td>
+                <td>0.0</td>
+            </tr>
+            <tr>
+                <td>Clinical Candidates</td>
+                <td>0.969</td>
+                <td>0.969</td>
+                <td>0.969</td>
+                <td>0.0</td>
+            </tr></tbody>
+  </table>
+</div>
+
+
+<div class="section">
+  <div class="section-title">📈 Per-Run Breakdown</div>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Run</th>
+        <th>UniProt ID</th>
+        <th>Login Page Load</th><th>App Render</th><th>Search → Tabs</th>
+        <th>PDB IDs Load</th><th>Chem Space / PDB</th><th>Chem Space / Plots</th>
+        <th>Top Activities</th><th>Scaffolds</th><th>Clinical Candidates</th>
+        <th>Requests</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr class="success">
+                <td class="run-num">✅ 1</td>
+                <td class="uid-cell">[1] P00533</td>
+                <td>3.98</td><td>0.16</td>
+                <td>0.07</td><td>0.66</td>
+                <td>0.89</td><td>0.22</td>
+                <td>1.04</td><td>1.09</td>
+                <td>0.97</td>
+                <td>108 (0 ✗)</td>
+            </tr></tbody>
+  </table>
+  </div>
+  <div class="reliability-bar">
+    <span class="rel-label">Reliability</span>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:100.0%"></div>
+    </div>
+    <span>1/1 runs succeeded</span>
+    <span class="error-pct">Error rate: 0.0%</span>
+  </div>
+</div>
+
+
+        <div class="section">
+            <div class="section-title">🌐 Network Requests Summary</div>
+            <table>
+                <thead><tr><th>Metric</th><th>Min</th><th>Max</th><th>Avg</th></tr></thead>
+                <tbody>
+                    <tr><td>Total Requests</td>
+                        <td>108</td><td>108</td><td>108</td></tr>
+                    <tr><td>Failed Requests</td>
+                        <td>0</td><td>0</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="section">
+            <div class="section-title">🖥 Browser Paint Metrics</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Run</th><th>FCP</th><th>LCP</th>
+                        <th>DOM Interactive</th><th>DOM Complete</th><th>Transfer Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+        <tr>
+            <td>Run 1</td>
+            <td>4128 ms</td><td>N/A</td>
+            <td>3736 ms</td><td>3961 ms</td>
+            <td>0.8 KB</td>
+        </tr></tbody>
+            </table>
+        </div>
+
+
+<div class="footer">
+  Generated by CASCADE Target DD Performance Tester · 2026-05-29T16:20:44
+</div>
+
+</body>
+</html>

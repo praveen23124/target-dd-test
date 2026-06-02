@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASCADE Target DD — Phase 3 Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #2d3748; padding: 32px 24px; }
+  .report-header { background: linear-gradient(135deg, #1a3c5e 0%, #2563a8 100%); color: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(37,99,168,0.18); }
+  .report-header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 10px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 18px 36px; font-size: 0.93rem; opacity: 0.92; }
+  .meta-item span { font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; margin-left: 6px; }
+  .badge-green { background: #22c55e; color: #fff; }
+  .badge-red   { background: #ef4444; color: #fff; }
+  .badge-grey  { background: #9ca3af; color: #fff; }
+  .section { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+  .section-title { font-size: 1.05rem; font-weight: 700; padding: 14px 20px; border-bottom: 2px solid #e8edf5; color: #1a3c5e; background: #f8fafd; display: flex; justify-content: space-between; align-items: center; }
+  .section-title .tc-badge { font-size: 0.82rem; font-weight: 700; padding: 3px 12px; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead tr { background: #f0f4fb; }
+  th { padding: 10px 12px; text-align: left; font-weight: 600; color: #374151; border-bottom: 2px solid #dde3ef; white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eef0f5; }
+  tr.run-header td { background: #e9ecef; font-weight: bold; padding: 10px 12px; border-left: 4px solid #2563a8; }
+  tr.run-pass td { border-left: 4px solid #22c55e !important; }
+  tr.run-fail td { border-left: 4px solid #ef4444 !important; }
+  tr.step-ok    td { background: #f0fff4; }
+  tr.step-fail  td { background: #fff8f8; color: #b91c1c; }
+  tr.step-alias td { background: #f0f6ff; color: #2563a8; font-style: italic; }
+  tr.no-steps   td { background: #fafafa; color: #9ca3af; font-style: italic; }
+  .err { color: #dc3545; font-size: 11px; }
+  .alias-note { color: #2563a8; font-size: 11px; }
+  .summary-section { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+  .footer { text-align: center; color: #9ca3af; font-size: 0.82rem; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="report-header">
+  <h1>🔬 CASCADE Target DD — Phase 3: 3D Structures Viewer</h1>
+  <div class="meta-grid">
+    <div class="meta-item">📅 Generated: <span>2026-05-29T16:20:44</span></div>
+    <div class="meta-item">UniProt: <span>P00533 (EGFR)</span></div>
+    <div class="meta-item">
+      Passed: <span class="badge badge-green">1 ✅</span>
+    </div>
+    <div class="meta-item">
+      Failed: <span class="badge badge-red">0 ❌</span>
+    </div>
+  </div>
+</div>
+
+<div class="summary-section">
+  <div class="section-title">🗂 TC Coverage Summary</div>
+  <table>
+    <thead><tr><th>TC</th><th>Section</th><th>Result</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><strong>Entry</strong></td>
+          <td>🚀 Entry — Navigate to Viewer</td>
+          <td><span class="tc-badge badge-green">✅ 2/2</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-017</strong></td>
+          <td>🎯 TC-017 — Ligand Focus</td>
+          <td><span class="tc-badge badge-green">✅ 9/9</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-012</strong></td>
+          <td>🌐 TC-012 — Show Surface</td>
+          <td><span class="tc-badge badge-green">✅ 2/2</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-013</strong></td>
+          <td>⛓ TC-013 — Select Chains</td>
+          <td><span class="tc-badge badge-green">✅ 6/6</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-014</strong></td>
+          <td>💊 TC-014 — Ligand Style</td>
+          <td><span class="tc-badge badge-green">✅ 12/12</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-015</strong></td>
+          <td>💧 TC-015 — Show Water Molecules</td>
+          <td><span class="tc-badge badge-green">✅ 4/4</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-016</strong></td>
+          <td>⚗️ TC-016 — Hydrogens</td>
+          <td><span class="tc-badge badge-green">✅ 8/8</span></td>
+        </tr></tbody>
+  </table>
+</div>
+
+
+<div class="section">
+  <div class="section-title">
+    <span>🚀 Entry — Navigate to Viewer</span>
+    <span class="tc-badge badge-green">✅ 2/2</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>Navigate to 3D viewer via View button</td>
+          <td>3.899s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>3D viewer ready (canvas + Filters sidebar visible)</td>
+          <td>0.015s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>🎯 TC-017 — Ligand Focus</span>
+    <span class="tc-badge badge-green">✅ 9/9</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: Click Ligand Focus 'None'</td>
+          <td>0.078s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: 'None' checkbox is checked</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: Show surface disabled when None selected</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: Click Ligand Focus 'A1ETY'</td>
+          <td>0.294s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: 'A1ETY' checkbox is checked</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: Click Ligand Focus 'EDO'</td>
+          <td>0.104s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: 'EDO' checkbox is checked</td>
+          <td>0.009s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: Click Ligand Focus 'HOH'</td>
+          <td>0.141s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-017: 'HOH' checkbox is checked</td>
+          <td>0.009s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>🌐 TC-012 — Show Surface</span>
+    <span class="tc-badge badge-green">✅ 2/2</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-012: Click Show surface checkbox</td>
+          <td>0.186s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-012: Surface distance slider appears</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>⛓ TC-013 — Select Chains</span>
+    <span class="tc-badge badge-green">✅ 6/6</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: Click chain 'All Chains'</td>
+          <td>0.057s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: 'All Chains' checkbox is checked</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: Canvas still present</td>
+          <td>0.011s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: Click chain 'Chain A'</td>
+          <td>0.221s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: 'Chain A' checkbox is checked</td>
+          <td>0.015s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-013: Canvas still present</td>
+          <td>0.016s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>💊 TC-014 — Ligand Style</span>
+    <span class="tc-badge badge-green">✅ 12/12</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Click ligand style 'ball stick'</td>
+          <td>0.301s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: 'ball stick' checkbox is checked</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Status bar reflects 'ball stick'</td>
+          <td>0.016s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Click ligand style 'stick'</td>
+          <td>0.064s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: 'stick' checkbox is checked</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Status bar reflects 'stick'</td>
+          <td>0.017s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Click ligand style 'sphere'</td>
+          <td>0.175s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: 'sphere' checkbox is checked</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Status bar reflects 'sphere'</td>
+          <td>0.019s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Click ligand style 'line'</td>
+          <td>0.192s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: 'line' checkbox is checked</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-014: Status bar reflects 'line'</td>
+          <td>0.018s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>💧 TC-015 — Show Water Molecules</span>
+    <span class="tc-badge badge-green">✅ 4/4</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-015: Click Show water molecules</td>
+          <td>3.169s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-015: Water molecules checked</td>
+          <td>0.007s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-015: Click Show water molecules again</td>
+          <td>3.091s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-015: Water molecules unchecked</td>
+          <td>0.006s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>⚗️ TC-016 — Hydrogens</span>
+    <span class="tc-badge badge-green">✅ 8/8</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: Click hydrogen 'Show all'</td>
+          <td>0.132s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: 'Show all' checkbox is checked</td>
+          <td>0.013s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: Click hydrogen 'Hide all'</td>
+          <td>0.161s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: 'Hide all' checkbox is checked</td>
+          <td>0.011s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: Click hydrogen 'Hide polar'</td>
+          <td>0.186s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: 'Hide polar' checkbox is checked</td>
+          <td>0.012s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: Click hydrogen 'Hide non-polar'</td>
+          <td>0.19s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-016: 'Hide non-polar' checkbox is checked</td>
+          <td>0.012s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  Generated by CASCADE Target DD Performance Tester · 2026-05-29T16:20:44
+</div>
+</body>
+</html>

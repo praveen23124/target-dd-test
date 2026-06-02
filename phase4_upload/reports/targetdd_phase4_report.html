@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASCADE Target DD — Phase 4 Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #2d3748; padding: 32px 24px; }
+  .report-header { background: linear-gradient(135deg, #1a3c5e 0%, #2563a8 100%); color: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(37,99,168,0.18); }
+  .report-header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 10px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 18px 36px; font-size: 0.93rem; opacity: 0.92; }
+  .meta-item span { font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; margin-left: 6px; }
+  .badge-green { background: #22c55e; color: #fff; }
+  .badge-red   { background: #ef4444; color: #fff; }
+  .badge-grey  { background: #9ca3af; color: #fff; }
+  .section { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+  .section-title { font-size: 1.05rem; font-weight: 700; padding: 14px 20px; border-bottom: 2px solid #e8edf5; color: #1a3c5e; background: #f8fafd; display: flex; justify-content: space-between; align-items: center; }
+  .tc-badge { font-size: 0.82rem; font-weight: 700; padding: 3px 12px; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead tr { background: #f0f4fb; }
+  th { padding: 10px 12px; text-align: left; font-weight: 600; color: #374151; border-bottom: 2px solid #dde3ef; white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eef0f5; }
+  tr.step-ok   td { background: #f0fff4; }
+  tr.step-fail td { background: #fff8f8; color: #b91c1c; }
+  tr.no-steps  td { background: #fafafa; color: #9ca3af; font-style: italic; }
+  .err { color: #dc3545; font-size: 11px; }
+  .summary-section { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+  .footer { text-align: center; color: #9ca3af; font-size: 0.82rem; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="report-header">
+  <h1>🚫 CASCADE Target DD — Phase 4: Input Validation &amp; Negative Tests</h1>
+  <div class="meta-grid">
+    <div class="meta-item">📅 Generated: <span>2026-05-29T16:20:44</span></div>
+    <div class="meta-item">Valid UniProt used: <span>P24941 (CDK2)</span></div>
+    <div class="meta-item">
+      Passed: <span class="badge badge-green">1 ✅</span>
+    </div>
+    <div class="meta-item">
+      Failed: <span class="badge badge-red">0 ❌</span>
+    </div>
+  </div>
+</div>
+
+<div class="summary-section">
+  <div class="section-title">🗂 TC Coverage Summary</div>
+  <table>
+    <thead><tr><th>TCs</th><th>Section</th><th>Result</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><strong>TC-003, TC-004, TC-005</strong></td>
+          <td>🔍 Target Search</td>
+          <td><span class="tc-badge badge-green">✅ 6/6</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-010, TC-021, TC-032, TC-038</strong></td>
+          <td>🔎 Invalid UniProt — all tabs (TC-010/021/032/038)</td>
+          <td><span class="tc-badge badge-green">✅ 4/4</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-011, TC-022, TC-039</strong></td>
+          <td>🗑 Empty UniProt — all tabs (TC-011/022/039)</td>
+          <td><span class="tc-badge badge-green">✅ 4/4</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-026, TC-027, TC-028</strong></td>
+          <td>📊 Top Activities Tab</td>
+          <td><span class="tc-badge badge-green">✅ 14/14</span></td>
+        </tr>
+        <tr>
+          <td><strong>TC-033</strong></td>
+          <td>🧩 Scaffolds — TC-033: Heading count = card count</td>
+          <td><span class="tc-badge badge-green">✅ 1/1</span></td>
+        </tr></tbody>
+  </table>
+</div>
+
+
+<div class="section">
+  <div class="section-title">
+    <span>🔍 Target Search</span>
+    <span class="tc-badge badge-green">✅ 6/6</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-003: Type invalid target name</td>
+          <td>0.168s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-003: 'No results found' shown in dropdown</td>
+          <td>1.219s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-004: Search box cleared</td>
+          <td>0.009s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-004: No result tabs appear (silent fail)</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-005: Type special characters</td>
+          <td>0.136s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-005: 'No results found' shown in dropdown</td>
+          <td>1.27s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>🔎 Invalid UniProt — all tabs (TC-010/021/032/038)</span>
+    <span class="tc-badge badge-green">✅ 4/4</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-010: Type invalid UniProt → 'No results found'</td>
+          <td>0.434s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-021: Invalid UniProt → 'No results found' (same search box as TC-010)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-032: Invalid UniProt → 'No results found' (same search box as TC-010)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-038: Invalid UniProt → 'No results found' (same search box as TC-010)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>🗑 Empty UniProt — all tabs (TC-011/022/039)</span>
+    <span class="tc-badge badge-green">✅ 4/4</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-011: Clear search bar (empty input)</td>
+          <td>0.384s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-011: Page does not crash — tabs still visible</td>
+          <td>0.014s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-022: Empty UniProt → tabs still visible (same search box as TC-011)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-039: Empty UniProt → tabs still visible (same search box as TC-011)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>📊 Top Activities Tab</span>
+    <span class="tc-badge badge-green">✅ 14/14</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Set Number of Compounds to 0 via typing</td>
+          <td>0.126s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Table empty or 0 results shown</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Click up arrow once (0→1) then Enter</td>
+          <td>1.033s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Table has exactly 1 row after count = 1</td>
+          <td>0.008s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Click up arrow 4 more times (→5) then Enter</td>
+          <td>1.624s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Table has exactly 5 rows after count = 5</td>
+          <td>0.704s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Click down arrow 4 times (5→1) then Enter</td>
+          <td>0.155s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-026: Table has exactly 1 row after count = 1</td>
+          <td>0.011s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-027: Attempt to type -5 into number input</td>
+          <td>0.124s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-027: UI handled -5 — shows '-5' (app behaviour)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-027: Table unchanged or empty after negative input</td>
+          <td>0.01s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-028: Set Number of Compounds to 999999</td>
+          <td>0.125s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-028: Results shown (system handles large input)</td>
+          <td>2.163s</td>
+          <td></td>
+        </tr>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-028: Displayed count is a valid positive number</td>
+          <td>0.028s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>🧩 Scaffolds — TC-033: Heading count = card count</span>
+    <span class="tc-badge badge-green">✅ 1/1</span>
+  </div>
+  <table>
+    <thead><tr><th>Status</th><th>Step</th><th>Duration</th><th>Error</th></tr></thead>
+    <tbody>
+        <tr class="step-ok">
+          <td>✅</td>
+          <td>TC-033: Heading count (0) matches card count (0)</td>
+          <td>0.0s</td>
+          <td></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  Generated by CASCADE Target DD Performance Tester · 2026-05-29T16:20:44
+</div>
+</body>
+</html>
